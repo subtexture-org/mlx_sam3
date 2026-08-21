@@ -159,6 +159,12 @@ class Sam3Processor:
         out_probs = (out_probs * presence_score).squeeze(-1)
 
         keep = out_probs > self.confidence_threshold
+        # mx.eval BEFORE np.array: converting a lazy mlx array forces the eval
+        # inside CPython's buffer-protocol slot, where a C++ allocator throw has
+        # no handler above it and ABORTS the whole process (std::terminate —
+        # Iris death #5, 2026-08-21, at exactly this line). Evaluating here
+        # raises a catchable RuntimeError instead. (iris task #45)
+        mx.eval(keep)
         mask_np = np.array(keep[0])
         indices = mx.array(mask_np.nonzero()[0])
         out_probs = out_probs[0][indices]
