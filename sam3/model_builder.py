@@ -303,8 +303,9 @@ def build_sam3_image_model(
     compile=False
 ):
     if bpe_path is None:
+        # Inside the package, so an installed copy carries it (see package-data).
         bpe_path = os.path.join(
-            os.path.dirname(__file__), "..", "assets", "bpe_simple_vocab_16e6.txt.gz"
+            os.path.dirname(__file__), "assets", "bpe_simple_vocab_16e6.txt.gz"
         )
 
     vision_encoder = _create_vision_backbone(
