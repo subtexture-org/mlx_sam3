@@ -29,3 +29,6 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 packages = ["sam3", "sam3.model"]
+
+[tool.setuptools.package-data]
+sam3 = ["assets/*.gz"]
